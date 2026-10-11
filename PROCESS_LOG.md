@@ -16,3 +16,22 @@
   - **Karar Gerekçesi:** Erken aşamada Arka Plan Parazitlerini (False Positive) önlemek adına HSV doygunluk eşikleri ve alan filtresi (`area < 500`) bilinçli olarak katı tutuldu. İlerleyen aşamalarda adaptive thresholding ve tolerans genişletmesi ile bu durumun optimize edilmesi kararlaştırıldı.
 * **Öğrendiğim:** BGR vs HSV renk uzayı dönüşümleri, görüntü merkezine göre otonom yönelim mekaniği kurgulama, dosya bazlı zaman damgalı mission log mimarisi.
 * **Sonraki:** Seviye 2 (Gelişmiş) hedeflerinin analizi, yanıltıcı hedeflerin elenmesi ve durum makinesi (state machine) tasarımı.
+
+## 10.10.2026 | 3 sa 30 dk | Seviye 2 Ön Araştırması & Teorik Altyapı
+* **Denediğim:** 
+  - Seviye 2 gereksinimleri (T2.1, T2.2, T2.3) incelendi; yanlış pozitifleri (False Positive) önlemek adına OpenCV kontur doluluk oranı (solidity) ve gelişmiş geometri filtreleme teknikleri araştırıldı.
+  - Otonom İHA görev akışları için Durum Makinesi (State Machine) tasarım kalıpları ve durum geçiş mantıkları literatürden incelendi.
+  - Görsel üzerindeki nesnelerin perspektif kaymalarına karşı tespit başarısını artırmak amacıyla HSV eşik değerlerinin dinamik esnetilmesi üzerine teorik çalışma yapıldı.
+* **Kazanımlar:** Algoritmanın sadece anlık kareye değil, zamansal görev durumlarına (SEARCHING, TRACKING, RELEASE_READY) dayalı kurgulanması gerektiği kavrandı.
+
+## 11.10.2026 | 6 sa 00 dk | Seviye 2 (T2.1 - T2.3) Geliştirmeleri ve Tamamlanması
+* **Denediğim:** 
+  - **T2.1 (Yanıltıcı Nesne Filtreleme):** Ortamdaki mavi kareler ve düzensiz geometrik yapılar için 4 aşamalı doğrulama filtresi (`is_valid_red_square`) yazıldı. Area, approxPolyDP, aspect ratio ve solidity kriterleri entegre edildi.
+  - **T2.2 (Durum Makinesi):** İHA için görev durumları (`SEARCHING`, `TRACKING`, `RELEASE_READY`) tanımlandı. `detector.py` ve `main.py` güncellenerek görsellerin üzerine ve `mission.log` dosyasına anlık durum bilgileri yazdırıldı.
+  - **T2.3 (Merkezleme Toleransı & Bırakma Kararı):** $\pm20$ px tolerans aralığı doğrulandı ve merkezlenme sağlandığında `KOMUT: MERKEZLENDI_YUK_BIRAKILIYOR` otonom kararı tescillendi.
+* **Karşılaşılan Teknik Engel & Mühendislik Kararları:**
+  - **1. Modül Yükleme Hatası (Virtual Environment):** `python src/main.py` komutu ilk çalıştırıldığında `ModuleNotFoundError: No module named 'cv2'` hatası alındı. Sanal ortamın (`source venv/Scripts/activate`) aktif edilmediği tespit edilerek ortam çalıştırıldı ve sorun çözüldü.
+  - **2. Aşırı Katı Filtreleme ve Gölgeli Karelerin Kaçması:** Katı geometri ve renk filtreleri ilk uygulandığında hedef sayısı 27'den 13'e düştü; özellikle üzerinde ağaç gölgesi bulunan ve açısı kaymış geçerli kırmızı karelerin elendiği görüldü.
+  - **Karar Gerekçesi:** Yanlış pozitifleri (mavi kutular vb.) engellerken gerçek hedefleri kaçırmamak için HSV doygunluk alt sınırı (100'den 70'e) ve solidity eşiği (0.8'den 0.7'ye) optimize edildi. Böylece geçerli hedef sayısı tekrar 27'ye yükseltilerek tam başarım sağlandı.
+* **Öğrendiğim:** Multi-stage contour validation ile False Positive ve False Negative dengesini kurma, venv izolasyon yönetimi, duruma dayalı (State-driven) otonom karar mekanizmaları.
+* **Sonraki:** Proje dökümantasyonunun (`README.md`) nihai hale getirilmesi.
