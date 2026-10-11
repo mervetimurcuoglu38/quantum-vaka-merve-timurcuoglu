@@ -1,12 +1,12 @@
 # Süreç Günlüğü
 
-## 2026-10-08 | 3 sa 30 dk
+## 8.10.2026 | 3 sa 30 dk
 * **Denediğim:** GitHub Private repository oluşturuldu, collaborator davet edildi. Bilgisayara clone alınıp venv ortamı yapılandırıldı, OpenCV ve NumPy yüklendi. Klasör mimarisi (src, data, outputs, docs) kuruldu ve 50 görseli sorunsuz okuyan `src/data_loader.py` yazılıp test edildi.
 * **Olmayan:** Windows işletim sisteminde dosya yolları belirtilirken slash (`/`) ve backslash (`\`) ayrımından kaynaklı dizin okuma uyarısı alındı. `os.path.join` yapısı kullanılarak ve okunamayan/resim dışı dosyalar için `None` kontrolü eklenerek sorun çözüldü.
 * **Öğrendiğim:** Git commit standartları (chore:, feat:, docs:), venv sanal ortam izolasyonu, .gitignore ile büyük veri filtreleme ve OpenCV cv2.imread ile dizinden veri yükleme mantığı.
 * **Sonraki:** T1.2 kapsamındaki HSV renk filtresi ve contour/kare tespiti modülünün (`src/detector.py`) geliştirilmesi.
 
-## 2026-10-09 | 8 sa 00 dk | Seviye 1 (T1.2 - T1.4) Tamamlanması
+## 9.10.2026 | 8 sa 00 dk | Seviye 1 (T1.2 - T1.4) Tamamlanması
 * **Denediğim:** 
   - **T1.2 (Renk ve Geometri Tespiti):** Kırmızı hedeflerin tespiti için BGR renk alanı yerine ortam ışığı değişimlerine dayanıklı HSV renk alanına geçildi. Kırmızı rengin HSV spektrumunda iki uçta yer alması nedeniyle iki ayrı renk aralığı tanımlanıp `cv2.bitwise_or` ile birleştirildi. Kontur tespiti sonrası `cv2.approxPolyDP` ile 4 köşeli yapılar filtrelendi ve en/boy oranı (0.8 - 1.2) kontrol edilerek kare doğrulandı.
   - **T1.3 (Görselleştirme & Sapma Hesabı):** Kamera merkezi O(w/2, h/2) belirlendi. Hedef merkezi (x, y) hesaplanıp piksel sapması (dx, dy) türetildi. Yeşil sınırlayıcı kutu, kırmızı hedef merkezi, mavi kamera merkezi ve sarı sapma çizgisi çizilerek `outputs/` klasörüne kaydedildi.

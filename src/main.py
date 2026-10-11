@@ -15,11 +15,12 @@ def write_log(log_file, message):
 def main():
     log_file = "mission.log"
 
-    # Log dosyasını başlat
     with open(log_file, "w", encoding="utf-8") as f:
-        f.write("=== MISSION LOG (GÖREV SÜRECİ KAYDI) ===\n")
+        f.write("=== MISSION LOG (GÖREV SÜRECİ VE DURUM MAKİNESİ KAYDI) ===\n")
 
-    write_log(log_file, "Görsel işleme görevi başlatıldı.")
+    write_log(
+        log_file, "Seviye 2 otonom görev ve durum makinesi başlatıldı."
+    )
 
     images = load_images_from_folder("data")
     if not images:
@@ -35,7 +36,7 @@ def main():
     total_detections = 0
 
     for filename, img in images:
-        processed_img, detections = detect_red_squares(img)
+        processed_img, detections, state = detect_red_squares(img)
         count = len(detections)
         total_detections += count
 
@@ -43,25 +44,26 @@ def main():
             for det in detections:
                 dx, dy = det["offset"]
                 cmd = det["command"]
+                st = det["state"]
                 write_log(
                     log_file,
-                    f"Görsel: {filename} -> Hedef Tespit Edildi | Sapma: (dx={dx}, dy={dy}) | {cmd}",
+                    f"Görsel: {filename} | Durum: {st} | Sapma: (dx={dx}, dy={dy}) | {cmd}",
                 )
         else:
             write_log(
-                log_file, f"Görsel: {filename} -> Kırmızı kare hedef bulunamadı."
+                log_file,
+                f"Görsel: {filename} | Durum: SEARCHING | Hedef bulunamadı.",
             )
 
-        # Görseli kaydet
         save_path = os.path.join(output_dir, f"result_{filename}")
         cv2.imwrite(save_path, processed_img)
 
     write_log(
         log_file,
-        f"Görev tamamlandı. Toplam tespit edilen hedef sayısı: {total_detections}",
+        f"Görev tamamlandı. Toplam tespit edilen geçerli hedef sayısı: {total_detections}",
     )
     print(
-        f"[BAŞARILI] T1.4 tamamlandı. Toplam {total_detections} hedef için komutlar üretildi."
+        f"[BAŞARILI] T2.1 ve T2.2 tamamlandı. Toplam {total_detections} geçerli hedef için durum makinesi çalıştırıldı."
     )
     print(f"[BİLGİ] Loglar '{log_file}' dosyasına yazıldı.")
 
