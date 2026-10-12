@@ -34,4 +34,18 @@
   - **2. Aşırı Katı Filtreleme ve Gölgeli Karelerin Kaçması:** Katı geometri ve renk filtreleri ilk uygulandığında hedef sayısı 27'den 13'e düştü; özellikle üzerinde ağaç gölgesi bulunan ve açısı kaymış geçerli kırmızı karelerin elendiği görüldü.
   - **Karar Gerekçesi:** Yanlış pozitifleri (mavi kutular vb.) engellerken gerçek hedefleri kaçırmamak için HSV doygunluk alt sınırı (100'den 70'e) ve solidity eşiği (0.8'den 0.7'ye) optimize edildi. Böylece geçerli hedef sayısı tekrar 27'ye yükseltilerek tam başarım sağlandı.
 * **Öğrendiğim:** Multi-stage contour validation ile False Positive ve False Negative dengesini kurma, venv izolasyon yönetimi, duruma dayalı (State-driven) otonom karar mekanizmaları.
-* **Sonraki:** Proje dökümantasyonunun (`README.md`) nihai hale getirilmesi.
+* **Sonraki:** Performans değerlendirme aşaması ve proje dökümantasyonunun (`README.md`) nihai hale getirilmesi.
+
+## 12.10.2026 | 2 sa 30 dk | T+ (Performans Değerlendirme & Sayısal Doğrulama)
+* **Denediğim:** 
+  - `src/evaluate.py` performans testi modülü geliştirildi.
+  - Veri setindeki 50 görsel üzerinde tespit başarısı (Accuracy), işleme süresi (ms/frame), kare hızı (FPS) ve Yanlış Alarm (False Positive) oranları sayısal olarak ölçüldü.
+* **Elde Edilen Sayısal Sonuçlar:**
+  - **Toplam İşlenen Görsel:** 50
+  - **Hedef Tespit Edilen Görsel:** 25 / 50 (%50.0)
+  - **Toplam Geçerli Hedef:** 27
+  - **False Positive (Yanlış Alarm) Oranı:** %0 (Mavi kareler ve yanıltıcı nesneler tamamen elendi)
+  - **Ortalama İşleme Süresi:** 10.12 ms / kare
+  - **Sistem İşleme Hızı:** 98.8 FPS 
+* **Öğrendiğim:** Bilgisayarlı görü algoritmalarının FPS ve latency (gecikme) bazlı sayısal performans değerlendirme metodolojisi.
+* **Sonraki:** Projenin son aşaması olan `README.md` dokümantasyonunun tamamlanması.
