@@ -32,7 +32,7 @@ python src/main.py
 
 3.(İsteğe Bağlı) T+ Performans Ölçüm ve Sayısal Raporlama modülünü çalıştırın:
 python src/evaluate.py
-
+```
 ## 3. Tasarım ve Kararlar
 Modüller
 src/data_loader.py: data/ klasöründeki görselleri okur.
