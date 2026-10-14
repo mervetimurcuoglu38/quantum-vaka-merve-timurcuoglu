@@ -49,3 +49,13 @@
   - **Sistem İşleme Hızı:** 98.8 FPS 
 * **Öğrendiğim:** Bilgisayarlı görü algoritmalarının FPS ve latency (gecikme) bazlı sayısal performans değerlendirme metodolojisi.
 * **Sonraki:** Projenin son aşaması olan `README.md` dokümantasyonunun tamamlanması.
+
+## 14.10.2026 | 3 sa 30 dk | Nihai Dokümantasyon (README.md) ve Şema / Beyan Güncellemeleri
+* **Denediğim:** 
+  - `README.md` dosyası şablonda belirtilen 6 ana bölüme (`8.4 README Bölümleri` ve `Ek B`) uygun olacak şekilde sıfırdan düzenlendi.
+  - Hand-drawn (el çizimi) durum ve blok diyagramları `docs/` klasörüne eklendi ve README içerisine entegre edildi.
+  - Mühendislik soruları (Soru A, B, C, D) ve YOLO vs. OpenCV araştırma metni akademisi yüksek standartlarda yanıtlanarak dokümana eklendi.
+  - Ek B şablonuna uygun olarak Yapay Zekâ Kullanım Beyanı tam dürüstlük ve şeffaflık ilkesiyle yeniden kurgulandı; parametre optimizasyonu aşamasındaki mühendislik müdahaleleri detaylandırıldı.
+  - Öz Değerlendirme bölümüne öğrenme sürecindeki zorluklar (OpenCV kontur mantığı, loglama yapısı) ve harcanan toplam süre (~26 saat) eklendi.
+* **Öğrendiğim:** Bütünsel yazılım dökümantasyonu hazırlama, şeffaf yapay zekâ asistanlığı beyanı oluşturma ve teknik projelerde öz değerlendirme raporlaması.
+* **Sonuç:** Proje (Seviye 1, Seviye 2, T+ ve tüm dökümantasyonlar) tamamlandı ve teslime hazır hale getirildi.
