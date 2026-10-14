@@ -42,7 +42,8 @@ src/detector.py: Renk filtreleme, 4 aşamalı doğrulama filtresi (T2.1), sapma 
 src/main.py: İşlem akışını yönetir, çıktıları outputs/ klasörüne kaydeder ve mission.log üretir.
 
 src/evaluate.py: T+ performans ölçüm modülüdür.
-
+```mermaid
+stateDiagram-v2
 Durum Diyagramı
     [*] --> SEARCHING: Görev Başlangıcı
     SEARCHING --> TRACKING: Kırmızı Kare Bulundu
